@@ -4,10 +4,10 @@ Two scheduled flows keep the logging habit going without nagging reps in weeks t
 
 | Flow | When | Who gets it | What it says |
 |---|---|---|---|
-| **A. Friday reminder** | Friday 3 pm | Each active rep who logged **nothing** in the app this week | "If you made calls this week, log those days, and update your MFP season-to-date units." |
+| **A. Friday reminder** | Friday 3 pm | Each active rep who logged **nothing** in the app this week | "If you made sales calls this week, log those days." |
 | **B. Monday digest** | Monday 8 am | You (and later, the other manager) | Each rep's selling days logged last week, and who logged nothing |
 
-Reps should update their MFP units at least weekly, even in weeks they don't sell. In the app that's **Log a Day** with 0 calls, 0 contacts and the units filled in. So "logged nothing this week" is a fair trigger for a reminder, even during quiet weeks.
+Reps only log **sales calls**; units and new groups come from MFP automatically (see [05](05-mfp-yearly-pull.md#weekly-mfp-numbers-units-to-date-and-new-groups)). Selling slows around Easter and in June, so the reminder is worded "if you made calls", and a rep with nothing to log can ignore it.
 
 **Build them as a manager.** The flows run with the builder's SharePoint connection, and only managers can see every rep's rows and the Reps list.
 **License:** these use only the SharePoint and Office 365 Outlook connectors, which M365 Business and Enterprise plans include for standard use. Confirm against your own plan.
@@ -61,11 +61,11 @@ Reps should update their MFP units at least weekly, even in weeks they don't sel
 
         > Hi @{items('Apply_to_each')?['Title']},
         >
-        > Nothing's been logged in the **Rite Bite Sales Planner** app this week. If you made calls or contacts, log each selling day (about 20 seconds each). Either way, please update your **MFP season-to-date units**. Use **Log a Day** with 0 calls if you didn't sell this week.
+        > Nothing's been logged in the **Rite Bite Sales Planner** app this week. If you made sales calls, log each selling day in **Log a Day** (about 20 seconds each). Units and new groups update from MFP on their own, so there's nothing else to enter.
         >
         > Thanks!
 
-7. **Save**, then **Test → Manually**. For a test, tick *Current Season* on a season that includes today, or the condition in step 3 stops the flow.
+7. **Save**, then **Test → Manually**. The flow only needs a season ticked *Current Season* (2027 Spring now).
 
 ## Flow B: "Monday activity digest" (to managers)
 
@@ -87,7 +87,7 @@ Copy Flow A (**… → Save As**) and change:
 
 5. After the loop: **Send an email (V2)** to the managers:
    - Subject: `Sales Planner: last week's activity`
-   - Body: `@{join(variables('lines'), '<br>')}` then a line pointing to the app's **Team** screen for calls and contacts against target.
+   - Body: `@{join(variables('lines'), '<br>')}` then a line pointing to the app's **Team** screen for sales calls, units and new groups against plan.
 
 ## Notes
 
