@@ -9,6 +9,8 @@ Reps could use the SharePoint lists directly, but a small phone app makes loggin
 
 **One kind of activity: Sales Calls** (Lynwood, October 2026). The plan and the log used to split in-person calls from gatekeeper contacts; they're now combined into **Sales Calls**, with one target and one close rate. The old gatekeeper columns are still in the lists but unused: the app saves them as 0, and plans put 100% of new groups on sales calls. The app's variable names (`varDirectTarget`, `txtDirect` and so on) still say "direct"; they're only names.
 
+**Sales calls = calls on sample days only** (Lynwood, December 2026). Reps log the sales calls they make while out sampling and talking to people. Office calls (follow-ups, new calls, setting appointments) aren't logged, so the call target, the close rate and the **Sales Days Goal** all measure sample days. Tracking office days could be added for Fall if wanted (a Yes/No "Office Day" column on Daily Activity).
+
 ---
 
 ## Screens
@@ -137,8 +139,8 @@ There's no "% of season left": selling goes on all year and slows around Easter 
 | Tile | Big number | Small line |
 |---|---|---|
 | Units | `Text(varUnits, "#,##0")` | `"of " & Text(varGoal, "#,##0") & " goal · " & Text((IfError(varUnits / varGoal, 0)) * 100, "0") & "%"` |
-| Sales calls | `varDirectDone & " / " & varDirectTarget` | `Max(0, varDirectTarget - varDirectDone) & " to go · about " & RoundUp(Max(0, varDirectTarget - varDirectDone) / Max(1, varDaysLeft), 0) & " per selling day"` |
-| Sales days | `varSalesDays & " / " & Coalesce(varSeason.'Sales Days Goal', 0)` | `"selling days logged"` |
+| Sales calls | `varDirectDone & " / " & varDirectTarget` | `Max(0, varDirectTarget - varDirectDone) & " to go · about " & RoundUp(Max(0, varDirectTarget - varDirectDone) / Max(1, varDaysLeft), 0) & " per sample day"` |
+| Sales days | `varSalesDays & " / " & Coalesce(varSeason.'Sales Days Goal', 0)` | `"sample days logged"` |
 | New groups | `varBooked & " / " & RoundUp(varGroupsNeeded, 0)` | `"booked of needed this season"` |
 | Close rate (12 months) | `Text(varDirClose12 * 100, "0") & "%"` | `"plan " & Text(Value(First(colMyPlans).'Sales Call Close %') * 100, "0") & "%"` |
 
@@ -194,7 +196,7 @@ Set(varExisting, LookUp(colMyDays,
 
 | Control | Default | Hint text |
 |---|---|---|
-| txtDirect | `varExisting.'Sales Calls'` | Sales calls today |
+| txtDirect | `varExisting.'Sales Calls'` | Sales calls at samples today (0 is fine) |
 | txtNotes | `varExisting.Notes` | Notes |
 
 **Save button OnSelect:**
@@ -373,7 +375,7 @@ Home's **Team** button: `Navigate(scrTeam)`, **Visible** `varIsManager`. Everyth
    ThisItem.RepName & " (" & ThisItem.Code & ")" & Char(10) &
    "Units " & Text(ThisItem.Units, "#,##0") & " of " & Text(ThisItem.Goal, "#,##0") & " (" & Text(IfError(ThisItem.Units / ThisItem.Goal, 0) * 100, "0") & "%)" & Char(10) &
    "Sales calls " & ThisItem.CallsDone & " of " & ThisItem.CallsTarget & Char(10) &
-   "Groups " & ThisItem.Booked & " of " & ThisItem.Needed & " · " & ThisItem.SalesDays & " selling days · last " & If(IsBlank(ThisItem.LastDay), "never", Text(ThisItem.LastDay, "mmm d")) & Char(10) &
+   "Groups " & ThisItem.Booked & " of " & ThisItem.Needed & " · " & ThisItem.SalesDays & " sample days · last " & If(IsBlank(ThisItem.LastDay), "never", Text(ThisItem.LastDay, "mmm d")) & Char(10) &
    "Close (12 mo) " & If(ThisItem.Calls12 < 20, "-", Text(ThisItem.Close12 * 100, "0") & "%") & " · plan " & Text(Value(ThisItem.PlanClose) * 100, "0") & "%"
    ```
 

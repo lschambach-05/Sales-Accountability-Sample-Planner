@@ -61,7 +61,7 @@ The old workbook's actuals section divided retained units by **this** season's t
 | Season | Text | For example "2027 Fall". Shown in every dropdown |
 | Season Start | Date | **Jan 1** for Spring, **Jul 1** for Fall (the same split as the MFP numbers) |
 | Weeks | Number | Number of Fridays in the season, usually 26, sometimes 27. Used to show how far through the season you are, and to tell the weekly emails when the season has ended |
-| Sales Days Goal | Number | Target number of selling days per rep for the season. Also used to show calls needed per selling day. The workbook had this per rep; if you want that again, it can move to the Program Plans or Reps list |
+| Sales Days Goal | Number | Target number of **sample days** per rep for the season (days out sampling; a day counts when the rep logs sales calls on it; office calls aren't logged, Lynwood, December 2026). Also used to show calls needed per selling day. The workbook had this per rep; if you want that again, it can move to the Program Plans or Reps list |
 | Current Season | Yes/No | The app opens on this season |
 | Retention Rule | Choice | Which rule counted this season's retained groups (default: any program, either season last year) |
 
