@@ -37,6 +37,7 @@ No new software to buy or host. It uses SharePoint Lists, Power Apps and Power A
 | 4 | [Weekly emails](docs/04-friday-reminder-flow.md) | 1 hour |
 | 5 | [Yearly MFP pull](docs/05-mfp-yearly-pull.md) (prior-year and retention numbers, via Claude in Chrome) | under 1 hour (estimate) |
 | 6 | [Nightly MFP export](docs/06-nightly-mfp-export.md) (planned: replaces the weekly Chrome pull) | not built yet |
+| 7 | [Sample close rate](docs/07-sample-close-rate.md) (samples from MFP; team planning rate 4.8%) | planned, January 2027 |
 
 Times are estimates, not measurements.
 
