@@ -235,7 +235,7 @@ If(
    - Fields, in this order: Season, Program (both hidden, below), Prior Year Units, Prior Year Groups, **Unit Goal**, Growth % (if no Unit Goal), Unit Retention %, Group Retention %, Avg Units per Group, **Sales Call Close %**, plus two hidden cards (below). Reorder with **frmPlan → Edit fields** (drag, or **⋯ → Move up**).
 2. **Season card:** **Update** `{ Id: varSeason.ID, Value: varSeason.Season }`, **Visible** `false`. The rep never picks a season; it's always the one on the scorecard.
 3. **Program card:** **Update** `{Value: "All Programs"}`, **Visible** `false`. The Program column needs **All Programs** among its choices; the setup script adds it.
-   - **% of New Groups from In-Person** card: **Update** `1`, **Visible** `false`. Every new group comes from sales calls.
+   - **% of New Groups from In-Person** card: **Update** `0.35`, **Visible** `false`. The share of new groups that come from samples (Lynwood, December 2026): in 2026, 27–35% of new groups company-wide had a sample logged in the 12 months before booking; the rest are call-ins, referrals, office follow-ups and lapsed groups returning. Without it, the plan assumed every new group needs samples and asked for about three times too many.
    - **Gatekeeper Close %** card: **Visible** `false`. Unused.
 4. **Percent cards** (Growth %, Unit Retention %, Group Retention %, Sales Call Close %). SharePoint stores 50% as 0.5, so that reps can type 50:
    - The text input's **Default**: `If(IsBlank(Parent.Default), "", Parent.Default * 100)`. With plain `Parent.Default * 100`, a new plan starts at 0 instead of blank, and a 0 close rate makes the targets 0.

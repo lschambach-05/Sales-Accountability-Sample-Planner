@@ -61,7 +61,7 @@ The old workbook's actuals section divided retained units by **this** season's t
 | Season | Text | For example "2027 Fall". Shown in every dropdown |
 | Season Start | Date | **Jan 1** for Spring, **Jul 1** for Fall (the same split as the MFP numbers) |
 | Weeks | Number | Number of Fridays in the season, usually 26, sometimes 27. Used to show how far through the season you are, and to tell the weekly emails when the season has ended |
-| Sales Days Goal | Number | Target number of **sample days** per rep for the season (days out sampling; a day counts when the rep logs sales calls on it; office calls aren't logged, Lynwood, December 2026). Also used to show calls needed per selling day. The workbook had this per rep; if you want that again, it can move to the Program Plans or Reps list |
+| Sales Days Goal | Number | Target number of **sample days** per rep for the season; 2027 Spring: 40 (reps can sample 30–45 days at up to about 12 samples a day) (days out sampling; a day counts when the rep logs sales calls on it; office calls aren't logged, Lynwood, December 2026). Also used to show calls needed per selling day. The workbook had this per rep; if you want that again, it can move to the Program Plans or Reps list |
 | Current Season | Yes/No | The app opens on this season |
 | Retention Rule | Choice | Which rule counted this season's retained groups (default: any program, either season last year) |
 
@@ -106,7 +106,8 @@ Worked example (illustrative numbers, not anyone's real plan): prior 4,000 units
 | Group Retention % | Share of last year's groups expected back. For reference; the math uses unit retention | new |
 | Avg Units per Group | The rep's units ÷ groups in the same season last year, all their groups (displayed as "Avg Units per New Group" before October 2026) | 14 |
 | Sales Call Close % | Share of sales calls that book a fundraiser (one blended rate; see the app guide for how to blend old in-person and gatekeeper rates) | 11/13 |
-| % of New Groups from In-Person, Gatekeeper Close % | Unused. The app sets the first to 100% and hides both | |
+| % of New Groups from In-Person | Now the **share of new groups from samples**: the app saves 35% and hides it (Lynwood, December 2026; see [7. Sample close rate](07-sample-close-rate.md)). Sales calls needed = new groups × 35% ÷ close % × 1.10 | |
+| Gatekeeper Close % | Unused; hidden | |
 
 **Calculated:**
 
@@ -116,7 +117,7 @@ Worked example (illustrative numbers, not anyone's real plan): prior 4,000 units
 | Plan – Retained Units | Prior Year Units × Retention % |
 | Plan – New Units Needed | Goal − Retained (never below 0) |
 | Plan – New Groups Needed | New Units Needed ÷ Avg Units per Group |
-| Sales Calls Needed | New Groups ÷ Sales Call Close %, rounded up (the formula still multiplies by the in-person share, which is 100%) |
+| Sales Calls Needed | New Groups × share from samples (35%) ÷ Sales Call Close % (default 4.8%), rounded up |
 | Sales Calls Target | Sales Calls Needed × 1.10, rounded up. **This is what the app tracks.** |
 | Gatekeeper Contacts Needed / Target | Unused; 0 when the in-person share is 100% |
 
