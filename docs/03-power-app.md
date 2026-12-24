@@ -240,6 +240,7 @@ If(
 4. **Percent cards** (Growth %, Unit Retention %, Group Retention %, Sales Call Close %). SharePoint stores 50% as 0.5, so that reps can type 50:
    - The text input's **Default**: `If(IsBlank(Parent.Default), "", Parent.Default * 100)`. With plain `Parent.Default * 100`, a new plan starts at 0 instead of blank, and a 0 close rate makes the targets 0.
    - The card's **Update**: `Value(<that text input>.Text) / 100`
+   - **Sales Call Close %** starts at the team rate (Lynwood, December 2026): its text input's **Default** is `If(IsBlank(Parent.Default), "4.8", Parent.Default * 100)`. In the live app this card is still named *In-Person Close %_DataCard1*. 4.8% is the team's sample close rate (see [7. Sample close rate](07-sample-close-rate.md)); reps can change it.
 4a. **Pre-fill from MFP** (Rep Baselines list; add it as a data source). In **btnLoad.OnSelect** add:
 
    ```powerfx
