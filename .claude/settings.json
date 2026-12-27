@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Microsoft_365__sharepoint_upload_file",
+      "mcp__Microsoft_365__sharepoint_create_folder",
+      "mcp__Microsoft_365__sharepoint_move_item",
+      "mcp__Microsoft_365__sharepoint_folder_search",
+      "mcp__Microsoft_365__read_resource",
+      "mcp__claude-artifacts__get_artifact",
+      "mcp__claude-artifacts__db_get",
+      "mcp__claude-artifacts__db_list",
+      "mcp__claude-artifacts__db_query",
+      "mcp__claude-artifacts__db_profiles",
+      "mcp__claude-artifacts__list_assets",
+      "mcp__claude-artifacts__read_asset"
+    ]
+  }
+}
